@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal ENEM | Guia de Estudos</title>
+  
+  <!-- Importação das fontes do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      color: #38bdf8;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #1e293b;
+      color: #38bdf8;
+    }
+
+    /* Seção de Apresentação */
+    .apresentacao {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .apresentacao .texto {
+      max-width: 750px;
+      text-align: center;
+    }
+
+    .apresentacao h2 {
+      color: #0f172a;
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .apresentacao p {
+      color: #475569;
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+
+    .botao {
+      display: inline-block;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 15px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .botao:hover {
+      background-color: #1e40af;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
+    }
+
+    .apresentacao .imagem-principal {
+      max-width: 700px;
+      width: 100%;
+    }
+
+    .apresentacao .imagem-principal img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .apresentacao .imagem-principal img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Seção de Áreas do Conhecimento */
+    .conteudo {
+      background-color: #e2e8f0;
+      padding: 60px 20px;
+      margin-top: 40px;
+    }
+
+    .conteudo h2 {
+      font-size: 30px;
+      color: #0f172a;
+      margin-bottom: 35px;
+    }
+
+    .cartoes {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .cartao {
+      background-color: #ffffff;
+      color: #334155;
+      width: 250px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cartao:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .cartao img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .cartao:hover img {
+      transform: scale(1.05);
+    }
+
+    .cartao-info {
+      padding: 20px;
+    }
+
+    .cartao h3 {
+      color: #1d4ed8;
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .cartao p {
+      font-size: 14px;
+      color: #475569;
+    }
+
+    /* Seção de Dicas */
+    .dicas {
+      max-width: 800px;
+      margin: 60px auto;
+      background-color: #ffffff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .dicas h2 {
+      font-size: 28px;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .dicas ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dicas li {
+      background-color: #f1f5f9;
+      padding: 12px 20px;
+      border-radius: 8px;
+      color: #1e293b;
+      font-weight: 500;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .dicas li:hover {
+      background-color: #e0f2fe;
+      transform: scale(1.01);
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+      padding: 30px 20px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Portal ENEM</h1>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#conteudos">Áreas e Matérias</a>
+      <a href="#dicas">Dicas de Estudo</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="apresentacao" id="inicio">
+      <div class="texto">
+        <h2>Prepare-se para o ENEM!</h2>
+        <p>O Exame Nacional do Ensino Médio avalia as competências e habilidades desenvolvidas ao longo da educação básica, sendo a principal porta de entrada para o ensino superior no Brasil.</p>
+        <p>Organize sua rotina, revise as matrizes de referência e pratique com questões de edições anteriores.</p>
+        <a class="botao" href="#conteudos">EXPLORAR ÁREAS</a>
+      </div>
+      <div class="imagem-principal">
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80" alt="Estudante organizando cadernos e livros para o ENEM">
+      </div>
+    </section>
+
+    <section class="conteudo" id="conteudos">
+      <h2>Áreas do Conhecimento</h2>
+      <div class="cartoes">
+        
+        <article class="cartao">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80" alt="Pessoa escrevendo redação">
+          <div class="cartao-info">
+            <h3>Redação e Linguagens</h3>
+            <p>Pratique textos dissertativo-argumentativos e estude Língua Portuguesa, Literatura, Inglês/Espanhol e Artes.</p>
+          </div>
+        </article>
+
+        <article class="cartao">
+          <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" alt="Fórmulas matemáticas">
+          <div class="cartao-info">
+            <h3>Matemática</h3>
+            <p>Domine porcentagem, regra de três, funções, geometria plana e espacial, probabilidade e estatística.</p>
+          </div>
+        </article>
+
+        <article class="cartao">
+          <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="Equipamentos de laboratório de ciências">
+          <div class="cartao-info">
+            <h3>Ciências da Natureza</h3>
+            <p>Revise ecologia, genética, eletrodinâmica, termologia, estequiometria e química orgânica no cotidiano.</p>
+          </div>
+        </article>
+
+        <article class="cartao">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=80" alt="Mapa e globo terrestre">
+          <div class="cartao-info">
+            <h3>Ciências Humanas</h3>
+            <p>Aprofunde seus conhecimentos em História do Brasil e Geral, Geopolítica, Filosofia e Sociologia.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="dicas" id="dicas">
+      <h2>Dicas Essenciais de Estudo</h2>
+      <ul>
+        <li>Monte um cronograma semanal equilibrando teoria e resolução de exercícios.</li>
+        <li>Resolva provas anteriores do ENEM para se acostumar com o estilo das questões.</li>
+        <li>Escreva pelo menos uma redação por semana seguindo as 5 competências do INEP.</li>
+        <li>Faça pausas regulares, mantenha o sono em dia e cuide da sua saúde mental.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Portal ENEM</strong> — Projeto de Programação Front-End</p>
+    <p>3º Colégio da Polícia Militar do Paraná - Cornélio Procópio</p>
+  </footer>
+
+</body>
+</html>
